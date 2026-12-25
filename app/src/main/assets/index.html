@@ -73,7 +73,8 @@
       gap: 16px;
       width: 100%;
       height: 100%;
-      max-width: 600px;
+      max-width: 100%;
+      margin: 0 auto;
       padding: 12px;
       transform: translate3d(var(--shift-x), var(--shift-y), 0);
       transition: transform 2.4s ease-in-out;
@@ -123,6 +124,7 @@
       justify-content: center;
       width: min(88vw, 62dvh, 420px);
       height: min(88vw, 62dvh, 420px);
+      margin: 0 auto;
       flex-shrink: 0;
     }
 
@@ -139,6 +141,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
+      margin: 0 auto;
       padding: 8px 0;
       flex-shrink: 0;
     }
@@ -169,7 +172,8 @@
       border-radius: 18px;
       border: 1px solid rgba(255, 255, 255, 0.08);
       background: rgba(255, 255, 255, 0.03);
-      min-width: min(82vw, 300px);
+      width: min(84vw, 320px);
+      margin: 0 auto;
       text-align: center;
     }
 
@@ -317,11 +321,14 @@
     }
     #burnin-hint.show { opacity: 1; }
 
-    /* Landscape mode layout optimization (larger clock) */
+    /* Landscape mode layout optimization (centered & balanced) */
     @media (orientation: landscape) {
       #stage {
         flex-direction: row;
-        max-width: 1120px;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        max-width: 100%;
         gap: clamp(20px, 4.5vw, 52px);
         padding: 10px max(20px, env(safe-area-inset-right)) 10px max(20px, env(safe-area-inset-left));
       }
@@ -329,6 +336,11 @@
       #analog-wrap {
         width: min(86dvh, 48vw, 420px);
         height: min(86dvh, 48vw, 420px);
+        margin: 0;
+      }
+
+      #digital-wrap {
+        margin: 0;
       }
 
       #digital-time {
@@ -340,8 +352,10 @@
       }
 
       #study-display {
+        width: auto;
         min-width: min(34vw, 260px);
         max-width: 320px;
+        margin: 0;
         padding: 14px 20px;
         gap: 8px;
       }
@@ -369,7 +383,7 @@
       }
     }
 
-    /* Extra-short landscape screens (e.g., phone with browser bar visible) */
+    /* Extra-short landscape screens */
     @media (orientation: landscape) and (max-height: 360px) {
       #analog-wrap {
         width: min(88dvh, 46vw, 300px);
@@ -406,21 +420,16 @@
     <!-- Analog Clock (All 1..12 numbers clearly visible) -->
     <div id="analog-wrap">
       <svg id="analog-svg" viewBox="0 0 300 300" aria-label="아날로그 시계">
-        <!-- Outer ring -->
         <circle cx="150" cy="150" r="144" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.8" />
         <g id="ticks"></g>
         <g id="numbers"></g>
 
-        <!-- Hour hand -->
         <line id="hand-hour" x1="150" y1="150" x2="150" y2="80"
               stroke="#ff9f43" stroke-width="7.5" stroke-linecap="round" />
-        <!-- Minute hand -->
         <line id="hand-minute" x1="150" y1="150" x2="150" y2="48"
               stroke="#ff9f43" stroke-width="4.8" stroke-linecap="round" />
-        <!-- Second hand -->
         <line id="hand-second" x1="150" y1="170" x2="150" y2="36"
               stroke="#7ee787" stroke-width="2.2" stroke-linecap="round" />
-        <!-- Center cap -->
         <circle cx="150" cy="150" r="5.5" fill="#7ee787" />
         <circle cx="150" cy="150" r="2.2" fill="#000000" />
       </svg>
@@ -471,9 +480,8 @@
 
   <script>
     (() => {
-      const SVG_NS = "http://www.w3.org/2000/svg";
+      const SVG_NS = "[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)";
 
-      // Elements
       const ticksG = document.getElementById("ticks");
       const numbersG = document.getElementById("numbers");
       const handHour = document.getElementById("hand-hour");
@@ -508,7 +516,6 @@
       const topBar = document.getElementById("top-bar");
       const controls = document.getElementById("controls");
 
-      // Build clock ticks and ALL 1..12 numbers (larger & bolder)
       for (let i = 0; i < 60; i++) {
         const angle = (i * 6) * Math.PI / 180;
         const isHour = i % 5 === 0;
@@ -540,9 +547,7 @@
         numbersG.appendChild(text);
       }
 
-      // Wake Lock API + Keep-alive
       let wakeLock = null;
-      let wakeLockActive = false;
 
       async function requestWakeLock() {
         if (!("wakeLock" in navigator)) {
@@ -557,11 +562,9 @@
         }
         try {
           wakeLock = await navigator.wakeLock.request("screen");
-          wakeLockActive = true;
           wakeDot.className = "dot on";
           wakeText.textContent = "화면 꺼짐 방지 켜짐";
           wakeLock.addEventListener("release", () => {
-            wakeLockActive = false;
             if (document.visibilityState === "visible") {
               wakeDot.className = "dot off";
               wakeText.textContent = "화면 유지 재시도 중";
@@ -574,7 +577,6 @@
           });
           return true;
         } catch (err) {
-          wakeLockActive = false;
           wakeDot.className = "dot off";
           wakeText.textContent = "화면 유지 실패";
           return false;
@@ -587,14 +589,12 @@
         }
       });
 
-      // Keep wake lock alive periodically while page is visible
       setInterval(() => {
         if (document.visibilityState === "visible" && (!wakeLock || wakeLock.released)) {
           requestWakeLock();
         }
       }, 15000);
 
-      // Clock Update
       const weekdays = ["일", "월", "화", "수", "목", "금", "토"];
       function pad(v) { return String(v).padStart(2, "0"); }
 
@@ -614,7 +614,6 @@
         updateStudyCountdown(now.getTime());
       }
 
-      // Study Goal Countdown (persisted in localStorage)
       const STORAGE_KEY = "aod_study_end_ts";
       let studyEndTs = Number(localStorage.getItem(STORAGE_KEY)) || null;
 
@@ -670,7 +669,6 @@
         updateStudyCountdown(Date.now());
       });
 
-      // Mode switch
       btnAnalog.addEventListener("click", (e) => {
         e.stopPropagation();
         analogWrap.style.display = "flex";
@@ -687,7 +685,6 @@
         btnAnalog.classList.remove("active");
       });
 
-      // Brightness
       function setBrightness(val) {
         document.documentElement.style.setProperty("--brightness", val);
         brightnessVal.textContent = `${Math.round(val * 100)}%`;
@@ -697,12 +694,12 @@
         setBrightness(Number(brightnessInput.value));
       });
 
-      // OLED Burn-in Protection (Pixel Shift)
+      // Subtle centered pixel shift (keeps layout centered in portrait & landscape)
       let burnInOn = false;
       let shiftTimer = null;
       let shiftIndex = 0;
       const shiftPattern = [
-        [0, 0], [8, -6], [12, 4], [4, 10], [-8, 8], [-12, -4], [-4, -10], [6, -10]
+        [0, 0], [4, -3], [6, 2], [2, 5], [-4, 4], [-6, -2], [-2, -5], [3, -5]
       ];
 
       function applyNextShift() {
@@ -738,7 +735,6 @@
         setBurnInProtection(!burnInOn);
       });
 
-      // Fullscreen (auto-enables burn-in protection!)
       async function toggleFullscreen() {
         try {
           if (!document.fullscreenElement) {
@@ -770,7 +766,6 @@
         }
       });
 
-      // Auto-hide UI
       let hideTimer = null;
       function showUI() {
         topBar.classList.remove("hidden-ui");
@@ -795,7 +790,6 @@
         }
       });
 
-      // Init
       requestWakeLock();
       updateClock();
       setInterval(updateClock, 250);
@@ -804,4 +798,3 @@
   </script>
 </body>
 </html>
-```[cite: 13]
