@@ -53,7 +53,6 @@
         env(safe-area-inset-left);
     }
 
-    /* Brightness overlay */
     #dimmer {
       position: fixed;
       inset: 0;
@@ -64,7 +63,6 @@
       transition: opacity 0.2s ease;
     }
 
-    /* Pixel-shift wrapper for OLED burn-in protection */
     #stage {
       display: flex;
       flex-direction: column;
@@ -81,7 +79,6 @@
       will-change: transform;
     }
 
-    /* Status pill (top) */
     #top-bar {
       position: fixed;
       top: max(12px, env(safe-area-inset-top));
@@ -117,7 +114,6 @@
     .dot.on { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
     .dot.off { background: var(--danger); }
 
-    /* Analog clock (larger & sharper) */
     #analog-wrap {
       display: flex;
       align-items: center;
@@ -134,7 +130,19 @@
       display: block;
     }
 
-    /* Digital clock (larger & bolder) */
+    .dial-num {
+      fill: #f0f2f5;
+      font-size: 22px;
+      font-weight: 500;
+      text-anchor: middle;
+      dominant-baseline: central;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .dial-num.major {
+      font-size: 26px;
+      font-weight: 700;
+    }
+
     #digital-wrap {
       display: none;
       flex-direction: column;
@@ -161,7 +169,6 @@
       letter-spacing: 0.04em;
     }
 
-    /* Study countdown */
     #study-display {
       display: flex;
       flex-direction: column;
@@ -191,9 +198,7 @@
       letter-spacing: 0.02em;
     }
 
-    #study-remaining.done {
-      color: var(--danger);
-    }
+    #study-remaining.done { color: var(--danger); }
 
     #study-sub {
       font-size: 12px;
@@ -201,7 +206,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Controls panel */
     #controls {
       position: fixed;
       bottom: max(14px, env(safe-area-inset-bottom));
@@ -225,12 +229,8 @@
       pointer-events: none !important;
       transform: translateY(14px) !important;
     }
-    #top-bar.hidden-ui {
-      transform: translateY(-14px) !important;
-    }
-    #controls.hidden-ui {
-      transform: translate(-50%, 16px) !important;
-    }
+    #top-bar.hidden-ui { transform: translateY(-14px) !important; }
+    #controls.hidden-ui { transform: translate(-50%, 16px) !important; }
 
     .row {
       display: flex;
@@ -264,11 +264,7 @@
       border-color: rgba(255, 255, 255, 0.35);
     }
 
-    .btn-group {
-      display: flex;
-      gap: 6px;
-      flex: 1;
-    }
+    .btn-group { display: flex; gap: 6px; flex: 1; }
     .btn-group button { flex: 1; }
 
     .study-inputs {
@@ -277,11 +273,7 @@
       gap: 6px;
       width: 100%;
     }
-    .study-inputs label {
-      font-size: 12px;
-      color: var(--muted);
-      white-space: nowrap;
-    }
+    .study-inputs label { font-size: 12px; color: var(--muted); white-space: nowrap; }
     .study-inputs input {
       width: 52px;
       padding: 7px 4px;
@@ -301,10 +293,7 @@
       font-size: 12px;
       color: var(--muted);
     }
-    .slider-row input[type="range"] {
-      flex: 1;
-      accent-color: var(--accent);
-    }
+    .slider-row input[type="range"] { flex: 1; accent-color: var(--accent); }
 
     #burnin-hint {
       position: fixed;
@@ -321,7 +310,6 @@
     }
     #burnin-hint.show { opacity: 1; }
 
-    /* Landscape mode layout optimization (centered & balanced) */
     @media (orientation: landscape) {
       #stage {
         flex-direction: row;
@@ -332,25 +320,14 @@
         gap: clamp(20px, 4.5vw, 52px);
         padding: 10px max(20px, env(safe-area-inset-right)) 10px max(20px, env(safe-area-inset-left));
       }
-
       #analog-wrap {
         width: min(86dvh, 48vw, 420px);
         height: min(86dvh, 48vw, 420px);
         margin: 0;
       }
-
-      #digital-wrap {
-        margin: 0;
-      }
-
-      #digital-time {
-        font-size: clamp(58px, min(17vw, 38dvh), 140px);
-      }
-
-      #digital-date {
-        font-size: clamp(14px, 4.8dvh, 18px);
-      }
-
+      #digital-wrap { margin: 0; }
+      #digital-time { font-size: clamp(58px, min(17vw, 38dvh), 140px); }
+      #digital-date { font-size: clamp(14px, 4.8dvh, 18px); }
       #study-display {
         width: auto;
         min-width: min(34vw, 260px);
@@ -359,46 +336,15 @@
         padding: 14px 20px;
         gap: 8px;
       }
-
-      #study-remaining {
-        font-size: clamp(22px, min(4.2vw, 10dvh), 34px);
-      }
-
+      #study-remaining { font-size: clamp(22px, min(4.2vw, 10dvh), 34px); }
       #controls {
         width: min(92vw, 660px);
         padding: 10px 14px;
         gap: 8px;
         bottom: max(10px, env(safe-area-inset-bottom));
       }
-
-      #controls button {
-        padding: 7px 10px;
-        font-size: 12px;
-      }
-
-      .study-inputs input {
-        width: 48px;
-        padding: 5px 4px;
-        font-size: 13px;
-      }
-    }
-
-    /* Extra-short landscape screens */
-    @media (orientation: landscape) and (max-height: 360px) {
-      #analog-wrap {
-        width: min(88dvh, 46vw, 300px);
-        height: min(88dvh, 46vw, 300px);
-      }
-      #digital-time {
-        font-size: clamp(48px, min(16vw, 36dvh), 110px);
-      }
-      #study-display {
-        padding: 10px 16px;
-      }
-      #controls {
-        padding: 8px 12px;
-        gap: 6px;
-      }
+      #controls button { padding: 7px 10px; font-size: 12px; }
+      .study-inputs input { width: 48px; padding: 5px 4px; font-size: 13px; }
     }
   </style>
 </head>
@@ -417,12 +363,24 @@
   </div>
 
   <main id="stage">
-    <!-- Analog Clock (All 1..12 numbers clearly visible) -->
     <div id="analog-wrap">
       <svg id="analog-svg" viewBox="0 0 300 300" aria-label="아날로그 시계">
-        <circle cx="150" cy="150" r="144" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.8" />
-        <g id="ticks"></g>
-        <g id="numbers"></g>
+        <circle cx="150" cy="150" r="144" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.8" />
+        <circle cx="150" cy="150" r="138" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="1.2" stroke-dasharray="1.8 12.64" stroke-dashoffset="0.9" />
+        <circle cx="150" cy="150" r="132" fill="none" stroke="rgba(255,255,255,0.82)" stroke-width="12" stroke-dasharray="3.2 72.16" stroke-dashoffset="1.6" />
+
+        <text x="202" y="60" class="dial-num">1</text>
+        <text x="240" y="98" class="dial-num">2</text>
+        <text x="254" y="150" class="dial-num major">3</text>
+        <text x="240" y="202" class="dial-num">4</text>
+        <text x="202" y="240" class="dial-num">5</text>
+        <text x="150" y="254" class="dial-num major">6</text>
+        <text x="98" y="240" class="dial-num">7</text>
+        <text x="60" y="202" class="dial-num">8</text>
+        <text x="46" y="150" class="dial-num major">9</text>
+        <text x="60" y="98" class="dial-num">10</text>
+        <text x="98" y="60" class="dial-num">11</text>
+        <text x="150" y="46" class="dial-num major">12</text>
 
         <line id="hand-hour" x1="150" y1="150" x2="150" y2="80"
               stroke="#ff9f43" stroke-width="7.5" stroke-linecap="round" />
@@ -435,13 +393,11 @@
       </svg>
     </div>
 
-    <!-- Digital Clock -->
     <div id="digital-wrap">
       <div id="digital-time">00:00</div>
       <div id="digital-date">2026년 1월 1일</div>
     </div>
 
-    <!-- Study Goal Countdown -->
     <section id="study-display" aria-label="공부 목표 남은 시간">
       <div id="study-label">공부 목표 시간</div>
       <div id="study-remaining">목표를 설정하세요</div>
@@ -480,10 +436,6 @@
 
   <script>
     (() => {
-      const SVG_NS = "[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)";
-
-      const ticksG = document.getElementById("ticks");
-      const numbersG = document.getElementById("numbers");
       const handHour = document.getElementById("hand-hour");
       const handMinute = document.getElementById("hand-minute");
       const handSecond = document.getElementById("hand-second");
@@ -516,37 +468,6 @@
       const topBar = document.getElementById("top-bar");
       const controls = document.getElementById("controls");
 
-      for (let i = 0; i < 60; i++) {
-        const angle = (i * 6) * Math.PI / 180;
-        const isHour = i % 5 === 0;
-        const rOuter = 138;
-        const rInner = isHour ? 126 : 132;
-        const line = document.createElementNS(SVG_NS, "line");
-        line.setAttribute("x1", (150 + Math.sin(angle) * rInner).toFixed(2));
-        line.setAttribute("y1", (150 - Math.cos(angle) * rInner).toFixed(2));
-        line.setAttribute("x2", (150 + Math.sin(angle) * rOuter).toFixed(2));
-        line.setAttribute("y2", (150 - Math.cos(angle) * rOuter).toFixed(2));
-        line.setAttribute("stroke", isHour ? "rgba(255,255,255,0.75)" : "rgba(255,255,255,0.28)");
-        line.setAttribute("stroke-width", isHour ? "2.8" : "1.2");
-        line.setAttribute("stroke-linecap", "round");
-        ticksG.appendChild(line);
-      }
-
-      for (let n = 1; n <= 12; n++) {
-        const angle = (n * 30) * Math.PI / 180;
-        const r = 104;
-        const text = document.createElementNS(SVG_NS, "text");
-        text.setAttribute("x", (150 + Math.sin(angle) * r).toFixed(2));
-        text.setAttribute("y", (150 - Math.cos(angle) * r + 8).toFixed(2));
-        text.setAttribute("text-anchor", "middle");
-        text.setAttribute("fill", "#f0f2f5");
-        text.setAttribute("font-size", (n % 3 === 0) ? "26" : "22");
-        text.setAttribute("font-weight", (n % 3 === 0) ? "700" : "500");
-        text.setAttribute("font-family", "-apple-system, BlinkMacSystemFont, sans-serif");
-        text.textContent = String(n);
-        numbersG.appendChild(text);
-      }
-
       let wakeLock = null;
 
       async function requestWakeLock() {
@@ -569,9 +490,7 @@
               wakeDot.className = "dot off";
               wakeText.textContent = "화면 유지 재시도 중";
               setTimeout(() => {
-                if (document.visibilityState === "visible") {
-                  requestWakeLock();
-                }
+                if (document.visibilityState === "visible") requestWakeLock();
               }, 1000);
             }
           });
@@ -584,9 +503,7 @@
       }
 
       document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === "visible") {
-          requestWakeLock();
-        }
+        if (document.visibilityState === "visible") requestWakeLock();
       });
 
       setInterval(() => {
@@ -694,7 +611,6 @@
         setBrightness(Number(brightnessInput.value));
       });
 
-      // Subtle centered pixel shift (keeps layout centered in portrait & landscape)
       let burnInOn = false;
       let shiftTimer = null;
       let shiftIndex = 0;
