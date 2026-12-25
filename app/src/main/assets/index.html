@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>AOD 공부 시계</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #000000;
+      color: #e5e7eb;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      user-select: none;
+    }
+    #clock {
+      font-size: clamp(3.5rem, 16vw, 7rem);
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      font-variant-numeric: tabular-nums;
+    }
+    #stopwatch {
+      font-size: clamp(1.4rem, 6vw, 2.4rem);
+      color: #9ca3af;
+      font-variant-numeric: tabular-nums;
+    }
+    .controls {
+      display: flex;
+      gap: 12px;
+    }
+    button {
+      background: #111827;
+      color: #f9fafb;
+      border: 1px solid #374151;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="clock">00:00:00</div>
+  <div id="stopwatch">공부 00:00:00</div>
+  <div class="controls">
+    <button id="toggleBtn" type="button">시작</button>
+    <button id="resetBtn" type="button">초기화</button>
+  </div>
+
+  <script>
+    const clockEl = document.getElementById("clock");
+    const swEl = document.getElementById("stopwatch");
+    const toggleBtn = document.getElementById("toggleBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    let running = false;
+    let elapsedSec = 0;
+
+    const pad = (n) => String(n).padStart(2, "0");
+
+    function render() {
+      const now = new Date();
+      clockEl.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+
+      const h = Math.floor(elapsedSec / 3600);
+      const m = Math.floor((elapsedSec % 3600) / 60);
+      const s = elapsedSec % 60;
+      swEl.textContent = `공부 ${pad(h)}:${pad(m)}:${pad(s)}`;
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      running = !running;
+      toggleBtn.textContent = running ? "일시정지" : "시작";
+    });
+
+    resetBtn.addEventListener("click", () => {
+      running = false;
+      elapsedSec = 0;
+      toggleBtn.textContent = "시작";
+      render();
+    });
+
+    setInterval(() => {
+      if (running) elapsedSec += 1;
+      render();
+    }, 1000);
+
+    render();
+  </script>
+</body>
+</html>
