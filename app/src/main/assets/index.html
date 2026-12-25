@@ -548,7 +548,23 @@
       }
 
       const STORAGE_KEY = "aod_study_end_ts";
+      const VIBRATED_KEY = "aod_study_vibrated_end_ts";
       let studyEndTs = Number(localStorage.getItem(STORAGE_KEY)) || null;
+      let vibratedEndTs = Number(localStorage.getItem(VIBRATED_KEY)) || null;
+
+      function triggerDoneVibration() {
+        try {
+          if (window.AndroidBridge && typeof window.AndroidBridge.vibrateDone === "function") {
+            window.AndroidBridge.vibrateDone();
+            return;
+          }
+        } catch (err) {}
+        try {
+          if ("vibrate" in navigator) {
+            navigator.vibrate([400, 200, 400, 200, 700]);
+          }
+        } catch (err) {}
+      }
 
       function updateStudyCountdown(nowMs) {
         if (!studyEndTs) {
@@ -561,6 +577,11 @@
 
         const diff = studyEndTs - nowMs;
         if (diff <= 0) {
+          if (vibratedEndTs !== studyEndTs) {
+            vibratedEndTs = studyEndTs;
+            localStorage.setItem(VIBRATED_KEY, String(studyEndTs));
+            triggerDoneVibration();
+          }
           studyLabel.textContent = "공부 목표 완료!";
           studyRemaining.textContent = "0시간 0분 남음";
           studyRemaining.classList.add("done");
@@ -587,18 +608,25 @@
         const totalMs = (h * 60 + m) * 60 * 1000;
         if (totalMs <= 0) {
           studyEndTs = null;
+          vibratedEndTs = null;
           localStorage.removeItem(STORAGE_KEY);
+          localStorage.removeItem(VIBRATED_KEY);
+          updateStudyCountdown(Date.now());
           return;
         }
         studyEndTs = Date.now() + totalMs;
+        vibratedEndTs = null;
         localStorage.setItem(STORAGE_KEY, String(studyEndTs));
+        localStorage.removeItem(VIBRATED_KEY);
         updateStudyCountdown(Date.now());
       });
 
       btnResetStudy.addEventListener("click", (e) => {
         e.stopPropagation();
         studyEndTs = null;
+        vibratedEndTs = null;
         localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(VIBRATED_KEY);
         updateStudyCountdown(Date.now());
       });
 
