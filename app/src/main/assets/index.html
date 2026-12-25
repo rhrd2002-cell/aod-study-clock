@@ -116,7 +116,6 @@
     .dot.on { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
     .dot.off { background: var(--danger); }
 
-    /* 세로 모드: 시계 더 크게 + 정중앙 정렬 */
     #analog-wrap {
       display: flex;
       align-items: center;
@@ -332,40 +331,40 @@
     }
     #burnin-hint.show { opacity: 1; }
 
-    /* 가로 모드: 세로 모드와 동일한 중앙 집중 컨셉 유지 + 시계 크게 */
+    /* 가로 모드: 화면 전체 높이 기준으로 시계 최대화 + 시계·목표시간 정중앙 정렬 */
     @media (orientation: landscape) {
       #stage {
         flex-direction: row;
         justify-content: center;
         align-items: center;
-        align-content: center;
         width: 100%;
-        max-width: 100%;
-        gap: clamp(24px, 5vw, 64px);
-        padding: 12px max(24px, env(safe-area-inset-right)) 86px max(24px, env(safe-area-inset-left));
+        height: 100%;
+        gap: clamp(28px, 6vw, 88px);
+        padding: 16px max(24px, env(safe-area-inset-right)) 44px max(24px, env(safe-area-inset-left));
       }
       #analog-wrap {
-        width: min(82dvh, 52vw, 490px);
-        height: min(82dvh, 52vw, 490px);
+        width: min(86dvh, 58vw, 620px);
+        height: min(86dvh, 58vw, 620px);
         margin: 0;
       }
-      #digital-wrap { margin: 0; }
-      #digital-time { font-size: clamp(72px, min(20vw, 42dvh), 168px); }
-      #digital-date { font-size: clamp(16px, 5.2dvh, 22px); }
+      #digital-wrap {
+        margin: 0;
+        align-items: center;
+      }
+      #digital-time { font-size: clamp(84px, min(22vw, 44dvh), 192px); }
+      #digital-date { font-size: clamp(16px, 5.4dvh, 24px); }
       #study-display {
-        width: auto;
-        min-width: min(30vw, 280px);
-        max-width: 360px;
+        width: min(38vw, 420px);
+        min-width: 280px;
+        max-width: 420px;
         margin: 0;
-        padding: 18px 24px;
-        gap: 8px;
+        padding: 24px 32px;
+        gap: 10px;
+        align-self: center;
       }
-      #study-remaining { font-size: clamp(26px, min(4.8vw, 11dvh), 40px); }
+      #study-remaining { font-size: clamp(28px, min(5.4vw, 12dvh), 46px); }
       #credit-text {
-        bottom: calc(max(10px, env(safe-area-inset-bottom)) + 128px);
-      }
-      body.ui-hidden #credit-text {
-        bottom: calc(max(10px, env(safe-area-inset-bottom)) + 24px);
+        bottom: calc(max(10px, env(safe-area-inset-bottom)) + 22px);
       }
       #controls {
         width: min(92vw, 660px);
