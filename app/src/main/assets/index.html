@@ -70,12 +70,12 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: clamp(14px, 2.6dvh, 26px);
       width: 100%;
       height: 100%;
       max-width: 100%;
       margin: 0 auto;
-      padding: 12px 12px 84px 12px;
+      padding: 16px 14px 92px 14px;
       transform: translate3d(var(--shift-x), var(--shift-y), 0);
       transition: transform 2.4s ease-in-out;
       will-change: transform;
@@ -116,12 +116,13 @@
     .dot.on { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
     .dot.off { background: var(--danger); }
 
+    /* 세로 모드: 시계 더 크게 + 정중앙 정렬 */
     #analog-wrap {
       display: flex;
       align-items: center;
       justify-content: center;
-      width: min(84vw, 54dvh, 400px);
-      height: min(84vw, 54dvh, 400px);
+      width: min(94vw, 60dvh, 480px);
+      height: min(94vw, 60dvh, 480px);
       margin: 0 auto;
       flex-shrink: 0;
     }
@@ -157,7 +158,7 @@
     }
 
     #digital-time {
-      font-size: clamp(64px, min(22vw, 26dvh), 124px);
+      font-size: clamp(76px, min(25vw, 28dvh), 156px);
       font-weight: 400;
       letter-spacing: 0.02em;
       font-variant-numeric: tabular-nums;
@@ -166,7 +167,7 @@
 
     #digital-date {
       margin-top: 10px;
-      font-size: clamp(14px, 3.2dvh, 18px);
+      font-size: clamp(15px, 3.4dvh, 20px);
       color: var(--muted);
       letter-spacing: 0.04em;
     }
@@ -177,13 +178,14 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 12px 20px;
+      padding: 13px 22px;
       border-radius: 18px;
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(255, 255, 255, 0.05);
-      width: min(84vw, 320px);
+      width: min(88vw, 340px);
       margin: 0 auto;
       text-align: center;
+      flex-shrink: 0;
     }
 
     #study-label {
@@ -193,7 +195,7 @@
     }
 
     #study-remaining {
-      font-size: clamp(22px, min(6.5vw, 8dvh), 32px);
+      font-size: clamp(24px, min(7vw, 8.5dvh), 36px);
       font-weight: 600;
       color: var(--accent);
       font-variant-numeric: tabular-nums;
@@ -330,35 +332,37 @@
     }
     #burnin-hint.show { opacity: 1; }
 
+    /* 가로 모드: 세로 모드와 동일한 중앙 집중 컨셉 유지 + 시계 크게 */
     @media (orientation: landscape) {
       #stage {
         flex-direction: row;
         justify-content: center;
         align-items: center;
+        align-content: center;
         width: 100%;
         max-width: 100%;
-        gap: clamp(20px, 4.5vw, 52px);
-        padding: 10px max(20px, env(safe-area-inset-right)) 84px max(20px, env(safe-area-inset-left));
+        gap: clamp(24px, 5vw, 64px);
+        padding: 12px max(24px, env(safe-area-inset-right)) 86px max(24px, env(safe-area-inset-left));
       }
       #analog-wrap {
-        width: min(76dvh, 46vw, 380px);
-        height: min(76dvh, 46vw, 380px);
+        width: min(82dvh, 52vw, 490px);
+        height: min(82dvh, 52vw, 490px);
         margin: 0;
       }
       #digital-wrap { margin: 0; }
-      #digital-time { font-size: clamp(58px, min(17vw, 38dvh), 140px); }
-      #digital-date { font-size: clamp(14px, 4.8dvh, 18px); }
+      #digital-time { font-size: clamp(72px, min(20vw, 42dvh), 168px); }
+      #digital-date { font-size: clamp(16px, 5.2dvh, 22px); }
       #study-display {
         width: auto;
-        min-width: min(34vw, 260px);
-        max-width: 320px;
+        min-width: min(30vw, 280px);
+        max-width: 360px;
         margin: 0;
-        padding: 14px 20px;
+        padding: 18px 24px;
         gap: 8px;
       }
-      #study-remaining { font-size: clamp(22px, min(4.2vw, 10dvh), 34px); }
+      #study-remaining { font-size: clamp(26px, min(4.8vw, 11dvh), 40px); }
       #credit-text {
-        bottom: calc(max(10px, env(safe-area-inset-bottom)) + 132px);
+        bottom: calc(max(10px, env(safe-area-inset-bottom)) + 128px);
       }
       body.ui-hidden #credit-text {
         bottom: calc(max(10px, env(safe-area-inset-bottom)) + 24px);
